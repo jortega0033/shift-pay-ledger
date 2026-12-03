@@ -1,5 +1,5 @@
 # Releasing
 
-The first product release completes [the phase 1 plan](PROJECT-PLAN.md). From a clean checkout run `python -m unittest discover -s tests`. Record the Python and Chrome versions, finish-line observations and the revision checked.
+The phase 1 engine release completes [the compiler and verification plan](PROJECT-PLAN.md). From a clean checkout run `python -m unittest discover -s tests`. Record the Python version, 40 hand-worked cases, 10,000 seeded comparisons, seeded fault outcomes and the revision checked. Run the planned local CLI on the worked agreement and compare its cents and explanation to the fixture.
 
-Start `python -m shift_pay_ledger serve` and take Chrome offline before running the demo workflow. Compare the exported file with the plan's expected output. Add the verification record and changelog in the release pull request. The owner tags the checked revision.
+Phase 2 adds the Chrome review and posted exports. Run that flow with external traffic unavailable and compare the export with the saved run after restart. The owner tags the checked revision.

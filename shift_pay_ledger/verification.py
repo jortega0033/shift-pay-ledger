@@ -1,3 +1,3 @@
-"""Planned for PL-06. Connect the runtime and release checks."""
+"""Build Chrome review, replay and restart. Planned work for PL-06 (#7)."""
 
 TICKET = "PL-06"
