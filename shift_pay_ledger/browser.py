@@ -1,3 +1,3 @@
-"""Planned for PL-05. Build time entry and pay review."""
+"""Build Chrome review, replay and restart. Planned work for PL-06 (#7)."""
 
-TICKET = "PL-05"
+TICKET = "PL-06"

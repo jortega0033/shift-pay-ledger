@@ -1,3 +1,3 @@
-"""Planned for PL-03. Compute and explain exact pay lines."""
+"""Evaluate premiums and exact pay lines. Planned work for PL-03 (#4)."""
 
 TICKET = "PL-03"

@@ -1,3 +1,3 @@
-"""Planned for PL-04. Post and reopen versioned runs."""
+"""Post and reopen versioned runs. Planned work for PL-05 (#6)."""
 
-TICKET = "PL-04"
+TICKET = "PL-05"

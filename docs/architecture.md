@@ -1,17 +1,16 @@
 # Architecture
 
-Chrome calls the local HTTP adapter. The adapter serves a fixed set of browser files and translates requests into typed engine calls. The engine accepts plain values. Database transactions belong to the persistence layer. Tests and the future CLI call the same engine directly.
+The compiler produces immutable cut tables and rule operations. The splitter consumes their interval boundaries, and the evaluator consumes the ordered segments and rules. The minute reference lives in test code and uses independent declarations. The local CLI invokes production compilation and evaluation. Chrome and SQLite connect after the engine is verified.
 
-| Path | Ticket | Responsibility |
-| --- | --- | --- |
-| `shift_pay_ledger/server.py` | PL-01 | Loopback entry point and static resource allowlist. |
-| `shift_pay_ledger/contracts.py` | PL-01 | Pin agreements and record shapes. |
-| `shift_pay_ledger/segments.py` | PL-02 | Split shifts into exact work segments. |
-| `shift_pay_ledger/rules.py` | PL-03 | Compute and explain exact pay lines. |
-| `shift_pay_ledger/ledger.py` | PL-04 | Post and reopen versioned runs. |
-| `shift_pay_ledger/browser.py` | PL-05 | Build time entry and pay review. |
-| `shift_pay_ledger/verification.py` | PL-06 | Connect the runtime and release checks. |
+| Path | Ticket | Phase | Responsibility |
+| --- | --- | ---: | --- |
+| `shift_pay_ledger/contracts.py` | #2 PL-01 | 1 | Define the agreement grammar and compiler. |
+| `shift_pay_ledger/compiler.py` | #2 PL-01 | 1 | Define the agreement grammar and compiler. |
+| `shift_pay_ledger/segments.py` | #3 PL-02 | 1 | Split shifts and track weekly minutes. |
+| `shift_pay_ledger/rules.py` | #4 PL-03 | 1 | Evaluate premiums and exact pay lines. |
+| `shift_pay_ledger/oracle.py` | #5 PL-04 | 1 | Write an independent oracle and seeded checks. |
+| `shift_pay_ledger/ledger.py` | #6 PL-05 | 2 | Post and reopen versioned runs. |
+| `shift_pay_ledger/browser.py` | #7 PL-06 | 2 | Build Chrome review, replay and restart. |
+| `shift_pay_ledger/verification.py` | #7 PL-06 | 2 | Build Chrome review, replay and restart. |
 
-contracts defines the agreement revision and time entry shapes. segments uses only those contracts. rules consumes the ordered segments and returns exact contribution lines. ledger stores those values and their source revisions. The browser asks the server for a preview or a post. The server pins the same run inputs for both and rejects a stale revision.
-
-The current entry point starts the server and serves the scaffold page. Each planned module names its implementation ticket. See the [phase 1 plan](PROJECT-PLAN.md) for payload fields and hand-worked cases.
+The scaffold entry point starts a loopback server and serves its static page. The planned modules name their implementation tickets. See the [phase 1 plan](PROJECT-PLAN.md) for the engine contracts and fixture values.
